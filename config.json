@@ -1,0 +1,110 @@
+{
+  "extensions": [
+    ".max",
+    ".fbx",
+    ".psd",
+    ".tga"
+  ],
+  "depot_root": "D:\\Psyonix_RocketLeague\\depot\\ArtSource\\Dealership\\Assets",
+  "server_root": "S:\\Psyonix_RocketLeague_Veh_23\\Scenes",
+  "paths": {
+    "Wheel": {
+      "depot": "Wheel\\Basic\\{asset}",
+      "server": "Package_Wheel\\{asset}"
+    },
+    "CarBody": {
+      "depot": "CarBody\\{body_type}\\{asset}",
+      "server": "Package_Body\\{body_type}\\{asset}"
+    },
+    "CarSkin": {
+      "depot": "CarSkin\\BasicSkin\\{body_name}\\{asset}",
+      "server": "Package_Skin\\{asset}"
+    }
+  },
+  "dir_skeletons": {
+    "Wheel": [
+      "Model",
+      "Model\\_bk",
+      "Texture",
+      "Texture\\_bk",
+      "Texture\\Game",
+      "Texture\\Game\\Prime"
+    ],
+    "CarBody": [
+      "Model",
+      "Texture"
+    ],
+    "CarSkin": [
+      "Texture"
+    ]
+  },
+  "rules": {
+    "generic_model": [
+      {
+        "name": "Model_UE3",
+        "target_subdir": "Model",
+        "pattern": ".*{asset}.*_UE3\\.max$",
+        "group_indices": []
+      },
+      {
+        "name": "Model_UE5",
+        "target_subdir": "Model",
+        "pattern": ".*{asset}.*_UE5\\.max$",
+        "group_indices": []
+      },
+      {
+        "name": "Game_SK",
+        "target_subdir": "Game",
+        "pattern": "^SK_.*{asset}.*\\.fbx$",
+        "group_indices": []
+      },
+      {
+        "name": "Prime_SK",
+        "target_subdir": "Prime",
+        "pattern": ".*{asset}.*_SK\\.fbx$",
+        "group_indices": []
+      }
+    ],
+    "Wheel": {
+      "textures": [
+        {
+          "name": "Wheel_Game_TGA",
+          "target_subdir": "Texture\\Game",
+          "pattern": "^T_(Rim|Tire)_{asset}(?:_Left)?(_N|_BC|_RGP)(?:_LOD|_Painted|_LOD_Painted|_Painted_LOD)?\\.tga$",
+          "group_indices": []
+        },
+        {
+          "name": "Wheel_Prime_TGA",
+          "target_subdir": "Game\\Prime",
+          "pattern": "^(Rim|Tread)_{asset}(?:_Left)?_(N|RGB|D)\\.tga$",
+          "group_indices": [1, 2, 3]
+        }
+      ]
+    },
+    "CarBody": {
+      "textures": [
+        {
+          "name": "CarBody_TGA",
+          "target_subdir": "Texture",
+          "pattern": "^T_{asset}_(BC|N|E|M|CompositeMask)(?:_LOD(\\d+))?\\.tga$",
+          "group_indices": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "CarSkin": {
+      "textures": [
+        {
+          "name": "CarSkin_TGA",
+          "target_subdir": "Texture",
+          "pattern": "^Skin_{asset}_(D|BC|Curvature)\\.tga$",
+          "group_indices": [
+            1
+          ]
+        }
+      ]
+    }
+  }
+}
